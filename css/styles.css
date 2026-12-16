@@ -204,3 +204,24 @@ dialog form{position:absolute;z-index:5;top:calc(10px + env(safe-area-inset-top)
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.ve{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+/* mapa dinámico */
+.mapa{cursor:pointer}
+.mapa-abre{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.mapa-abre span{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);white-space:nowrap;padding:13px 22px;border-radius:999px;background:#402315;color:#f6efe2;font-size:12px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 20px rgba(64,35,21,.28)}
+.mapa-onda{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:2px solid #402315;animation:mapa-onda 2.2s ease-out infinite;pointer-events:none}
+@keyframes mapa-onda{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mapa-onda{animation:none}}
+html.mapa-on{overflow:hidden}
+.mapa-vivo{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#ece0cb}
+.mapa-vivo canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapa-vivo canvas:active{cursor:grabbing}
+.mv-pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.mv-pin::before{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:#402315;border:3px solid #d4b47e}
+.mv-pin .mapa-onda{left:0;top:0}
+.mv-pin b{position:absolute;left:0;bottom:26px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:#f6efe2;color:#402315;font-weight:500;font-size:13px;box-shadow:0 4px 14px rgba(64,35,21,.22)}
+.mv-x,.mv-z button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(64,35,21,.2);background:#f6efe2;color:#402315;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(64,35,21,.16)}
+.mv-x{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top))}
+.mv-z{position:absolute;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.mv-pie{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:6px;pointer-events:none}
+.mv-pie a{pointer-events:auto;padding:16px 34px;border-radius:999px;background:#402315;color:#f6efe2;text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 20px rgba(64,35,21,.28)}
+.mv-pie small{font-size:10px;color:#402315}
